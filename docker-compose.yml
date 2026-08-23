@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tasklane-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tasklane
+      POSTGRES_PASSWORD: tasklane
+      POSTGRES_DB: tasklane
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - tasklane_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tasklane -d tasklane"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: tasklane-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://tasklane:tasklane@db:5432/tasklane
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      DEBUG: "true"
+    ports:
+      - "8000:8000"
+    profiles: ["full"]
+
+volumes:
+  tasklane_pgdata:

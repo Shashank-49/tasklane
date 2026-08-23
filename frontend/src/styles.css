@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+/* Dark mode is driven by a `dark` class on <html>, set by useTheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Every component references these semantic names rather than
+ * raw colours, which is what makes dark mode a single swap below instead of a
+ * per-component concern.
+ */
+@theme {
+  --color-canvas: oklch(0.985 0.002 250);
+  --color-surface: oklch(1 0 0);
+  --color-surface-raised: oklch(1 0 0);
+  --color-surface-hover: oklch(0.968 0.003 250);
+  --color-surface-sunken: oklch(0.975 0.003 250);
+
+  --color-border: oklch(0.916 0.005 250);
+  --color-border-strong: oklch(0.862 0.008 250);
+
+  --color-content: oklch(0.21 0.015 260);
+  --color-content-muted: oklch(0.502 0.014 258);
+  --color-content-subtle: oklch(0.63 0.012 258);
+  --color-content-inverse: oklch(0.985 0.002 250);
+
+  --color-brand: oklch(0.55 0.19 264);
+  --color-brand-hover: oklch(0.49 0.19 264);
+  --color-brand-subtle: oklch(0.955 0.025 264);
+  --color-brand-border: oklch(0.86 0.06 264);
+  --color-brand-content: oklch(0.45 0.18 264);
+
+  --color-success: oklch(0.62 0.15 155);
+  --color-success-subtle: oklch(0.955 0.04 155);
+  --color-success-border: oklch(0.86 0.08 155);
+  --color-success-content: oklch(0.45 0.12 155);
+
+  --color-warning: oklch(0.72 0.16 70);
+  --color-warning-subtle: oklch(0.96 0.05 75);
+  --color-warning-border: oklch(0.87 0.09 75);
+  --color-warning-content: oklch(0.5 0.12 60);
+
+  --color-danger: oklch(0.58 0.21 25);
+  --color-danger-hover: oklch(0.52 0.21 25);
+  --color-danger-subtle: oklch(0.96 0.03 25);
+  --color-danger-border: oklch(0.87 0.08 25);
+  --color-danger-content: oklch(0.48 0.19 25);
+
+  --color-info: oklch(0.62 0.15 235);
+  --color-info-subtle: oklch(0.955 0.035 235);
+  --color-info-border: oklch(0.86 0.07 235);
+  --color-info-content: oklch(0.46 0.13 235);
+
+  --color-neutral-subtle: oklch(0.955 0.004 250);
+  --color-neutral-border: oklch(0.88 0.006 250);
+  --color-neutral-content: oklch(0.44 0.012 258);
+
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
+  --radius-card: 0.75rem;
+
+  --shadow-card: 0 1px 2px 0 oklch(0.21 0.015 260 / 0.05);
+  --shadow-raised:
+    0 1px 3px 0 oklch(0.21 0.015 260 / 0.08),
+    0 1px 2px -1px oklch(0.21 0.015 260 / 0.06);
+  --shadow-overlay:
+    0 20px 25px -5px oklch(0.21 0.015 260 / 0.12),
+    0 8px 10px -6px oklch(0.21 0.015 260 / 0.08);
+}
+
+/* The one place dark mode is defined: same token names, different values. */
+.dark {
+  --color-canvas: oklch(0.185 0.012 264);
+  --color-surface: oklch(0.225 0.014 264);
+  --color-surface-raised: oklch(0.255 0.015 264);
+  --color-surface-hover: oklch(0.278 0.016 264);
+  --color-surface-sunken: oklch(0.205 0.013 264);
+
+  --color-border: oklch(0.315 0.016 264);
+  --color-border-strong: oklch(0.4 0.018 264);
+
+  --color-content: oklch(0.95 0.006 260);
+  --color-content-muted: oklch(0.72 0.014 260);
+  --color-content-subtle: oklch(0.58 0.014 260);
+  --color-content-inverse: oklch(0.21 0.015 260);
+
+  --color-brand: oklch(0.66 0.17 264);
+  --color-brand-hover: oklch(0.72 0.16 264);
+  --color-brand-subtle: oklch(0.3 0.06 264);
+  --color-brand-border: oklch(0.42 0.1 264);
+  --color-brand-content: oklch(0.82 0.11 264);
+
+  --color-success: oklch(0.7 0.14 155);
+  --color-success-subtle: oklch(0.29 0.05 155);
+  --color-success-border: oklch(0.4 0.08 155);
+  --color-success-content: oklch(0.83 0.12 155);
+
+  --color-warning: oklch(0.78 0.15 75);
+  --color-warning-subtle: oklch(0.31 0.05 70);
+  --color-warning-border: oklch(0.43 0.08 70);
+  --color-warning-content: oklch(0.86 0.12 80);
+
+  --color-danger: oklch(0.66 0.19 25);
+  --color-danger-hover: oklch(0.72 0.18 25);
+  --color-danger-subtle: oklch(0.3 0.07 25);
+  --color-danger-border: oklch(0.42 0.11 25);
+  --color-danger-content: oklch(0.83 0.13 25);
+
+  --color-info: oklch(0.7 0.13 235);
+  --color-info-subtle: oklch(0.29 0.05 235);
+  --color-info-border: oklch(0.41 0.08 235);
+  --color-info-content: oklch(0.84 0.1 235);
+
+  --color-neutral-subtle: oklch(0.28 0.012 264);
+  --color-neutral-border: oklch(0.38 0.014 264);
+  --color-neutral-content: oklch(0.78 0.012 260);
+
+  --shadow-card: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+  --shadow-raised:
+    0 1px 3px 0 oklch(0 0 0 / 0.4), 0 1px 2px -1px oklch(0 0 0 / 0.3);
+  --shadow-overlay:
+    0 20px 25px -5px oklch(0 0 0 / 0.5), 0 8px 10px -6px oklch(0 0 0 / 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-content);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Consistent focus ring everywhere, without repeating it per component. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Used by the task table and kanban columns. */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
