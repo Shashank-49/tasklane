@@ -1,0 +1,19 @@
+INFO:     Started server process [62940]
+INFO:     Waiting for application startup.
+2026-08-23 16:19:51,382 | INFO     | tasklane | Tasklane API v1.0.0 starting
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-08-23 16:19:51,805 | INFO     | tasklane | GET /health -> 200 (0.8ms) [5c1c9d9a5d5e]
+INFO:     127.0.0.1:53925 - "GET /health HTTP/1.1" 200 OK
+2026-08-23 16:19:57,418 | INFO     | tasklane | OPTIONS /api/v1/auth/me -> 200 (1.6ms) [3e515e42a01f]
+INFO:     127.0.0.1:53964 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+2026-08-23 16:19:57,533 | INFO     | tasklane | GET /api/v1/auth/me -> 200 (112.4ms) [e5164358d083]
+INFO:     127.0.0.1:53964 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-08-23 16:19:57,757 | INFO     | tasklane | OPTIONS /api/v1/dashboard -> 200 (0.4ms) [f59180bf60b8]
+INFO:     127.0.0.1:53964 - "OPTIONS /api/v1/dashboard HTTP/1.1" 200 OK
+2026-08-23 16:19:57,828 | INFO     | tasklane | GET /api/v1/dashboard -> 200 (68.6ms) [d0501f5a06f6]
+INFO:     127.0.0.1:53964 - "GET /api/v1/dashboard HTTP/1.1" 200 OK
+2026-08-23 16:20:11,947 | INFO     | tasklane | POST /api/v1/auth/login -> 200 (268.6ms) [af82823f2dab]
+INFO:     127.0.0.1:53973 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+2026-08-23 16:20:12,006 | INFO     | tasklane | GET /api/v1/dashboard -> 200 (46.0ms) [934953036b56]
+INFO:     127.0.0.1:53975 - "GET /api/v1/dashboard HTTP/1.1" 200 OK

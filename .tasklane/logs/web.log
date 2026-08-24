@@ -1,0 +1,42 @@
+
+> dev
+> vite dev --port 3000
+
+
+  VITE v8.2.2  ready in 1394 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: use --host to expose
+4:19:53 pm [vite] (ssr) connected.
+4:19:57 pm [vite] (client) [console.error] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RouterProvider router={{...}}>
+      <RouterContextProvider router={{...}}>
+        <Wrap>
+          <QueryClientProvider client={{}} data-tsd-source="/src/route...">
+            <Matches>
+              <Transitioner>
+              <SafeFragment fallback={null}>
+                <MatchesInner>
+                  <CatchBoundary getResetKey={function getResetKey} onCatch={function}>
+                    <MatchImpl routeId="__root__">
+                      <MatchView router={{...}} match={{id:"__root__/", ...}}>
+                        <RootDocument>
+                          <html lang="en" suppressHydrationWarning={true} data-tsd-source="/src/route...">
+                            <head>
+                            <body
+                              data-tsd-source="/src/routes/__root.tsx:67:7"
+-                             cz-shortcut-listen="true"
+                            >
+
